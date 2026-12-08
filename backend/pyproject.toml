@@ -1,0 +1,24 @@
+[project]
+name = "codexiv-backend"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.30",
+  "httpx>=0.27",
+  "defusedxml>=0.7",
+  "pydantic>=2.8",
+  "pydantic-settings>=2.4",
+  "redis>=5.0",
+  "orjson>=3.10",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-asyncio", "respx", "ruff", "fakeredis"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
